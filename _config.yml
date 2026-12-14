@@ -288,9 +288,9 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/js/distillpub/*.js"]
-  uglifier_args:
-    harmony: true
+  exclude: ["robots.txt", "assets/js/search/*.js"]
+  # JS minification (UglifyJS) took ~2.5 of the ~3 build minutes and saves only a few KB
+  compress_javascript: false
 
 # -----------------------------------------------------------------------------
 # Jekyll Archives
