@@ -1,3 +1,102 @@
+// Site-specific styles. This is the one place to change the look of the site.
+// Colors available from the theme: see `_sass/_variables.scss` in the al_folio_core gem
+// (e.g. v.$blue-color, v.$purple-color, v.$green-color, v.$orange-color).
+@use "variables" as v;
+
+// Accent color for links, buttons and highlights (light mode).
+// Dark mode keeps the theme default.
+:root {
+  --global-theme-color: #{v.$blue-color};
+  --global-hover-color: #{v.$blue-color};
+}
+
+// Icons: Font Awesome 7 makes every icon fixed-width; keep the natural widths (as in FA 6).
+:root {
+  --fa-width: auto;
+}
+
+// Buttons (e.g. publication links) in capitals, as in the previous theme.
+.btn {
+  text-transform: uppercase;
+}
+
+// Custom social icon (image) sized and styled like the Font Awesome icons next to it.
+.social .contact-icons a img {
+  width: 0.85em;
+  height: 0.85em;
+  margin-bottom: 0;
+  object-fit: cover;
+  border-radius: 0.12em;
+  vertical-align: -0.05em;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+}
+
+.social .contact-icons a:hover img {
+  opacity: 1;
+  box-shadow: 0 0 0 0.04em var(--global-theme-color);
+}
+
+// Divider lines in page content.
+article hr {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// Bootstrap helper classes used in the content of pages and projects
+// (the theme no longer ships Bootstrap; values are Bootstrap 4's).
+article {
+  .my-5 {
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
+  }
+  .my-4 {
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .mt-3 {
+    margin-top: 1rem !important;
+  }
+  .mb-3 {
+    margin-bottom: 1rem !important;
+  }
+  .mb-4 {
+    margin-bottom: 1.5rem !important;
+  }
+  .mb-0 {
+    margin-bottom: 0 !important;
+  }
+  .mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .text-center {
+    text-align: center !important;
+  }
+  .text-muted {
+    color: #6c757d !important;
+  }
+  .img-fluid {
+    max-width: 100%;
+    height: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem !important;
+  }
+  .shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+  }
+  .card-body {
+    flex: 1 1 auto;
+    padding: 1.25rem;
+  }
+}
+
+// Photo grid used on the photography page.
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

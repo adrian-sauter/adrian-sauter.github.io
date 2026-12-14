@@ -67,7 +67,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2"
+          ruby-version: "3.3"
           bundler-cache: true
       # Responsive image versions (webp) are slow to make, so keep them between runs.
       # The key changes whenever an image or the site config changes.

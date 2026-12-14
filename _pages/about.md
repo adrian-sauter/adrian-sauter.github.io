@@ -14,8 +14,12 @@ profile:
 #    <p>Your City, State 12345</p>
 
 social: true # includes social icons at the bottom of the page
-news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
+
+announcements:
+  enabled: true # includes a list of news items
+  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
+  limit: 4 # leave blank to include all the news in the `_news` folder
 ---
 
 Hey, I'm Adrian, welcome to my website. :)

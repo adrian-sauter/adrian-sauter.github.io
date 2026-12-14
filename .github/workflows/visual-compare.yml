@@ -1,0 +1,80 @@
+name: Visual comparison
+
+# Builds the site from the PR's base branch and from the PR itself, screenshots
+# every page (desktop + mobile, light + dark) and reports what looks different.
+# Results: the job summary, plus the "visual-diff" artifact with side-by-side images.
+
+on:
+  pull_request:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - side: baseline
+            ref: ${{ github.event.pull_request.base.sha || 'master' }}
+            ruby: "3.2"
+          - side: candidate
+            ref: ${{ github.event.pull_request.head.sha || github.sha }}
+            ruby: "3.3"
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Setup Node 🧰
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install ImageMagick 🖼️
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Build 🔧
+        run: |
+          export JEKYLL_ENV=production
+          bundle exec jekyll build
+          npm install -g purgecss
+          purgecss -c purgecss.config.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.side }}
+          path: _site
+
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-baseline
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-candidate
+          path: candidate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright 🎭
+        run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Compare 👀
+        run: |
+          python test/visual/compare.py baseline candidate visual-diff
+          cat visual-diff/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: visual-diff
