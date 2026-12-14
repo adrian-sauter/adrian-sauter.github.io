@@ -1,0 +1,11 @@
+# Social media links, shown at the bottom of the about page in the order listed here.
+# For all supported entries see https://github.com/george-gca/jekyll-socials
+email: adriansauter07.as@gmail.com # your email address
+scholar_userid: EaGxyFAAAAAJ # your Google Scholar ID
+github_username: adrian-sauter # your GitHub user name
+linkedin_username: adrian-sauter-ai # your LinkedIn user name
+x_username: adi_sauter # your X handle
+custom_social: # any extra link with your own icon
+  logo: /assets/img/einstein.png # can be png, svg, jpg
+  title: Pointer Pointer
+  url: https://pointerpointer.com/

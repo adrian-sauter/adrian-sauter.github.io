@@ -1,3 +1,16 @@
+// Site-specific styles. This is the one place to change the look of the site.
+// Colors available from the theme: see `_sass/_variables.scss` in the al_folio_core gem
+// (e.g. v.$blue-color, v.$purple-color, v.$green-color, v.$orange-color).
+@use "variables" as v;
+
+// Accent color for links, buttons and highlights (light mode).
+// Dark mode keeps the theme default.
+:root {
+  --global-theme-color: #{v.$blue-color};
+  --global-hover-color: #{v.$blue-color};
+}
+
+// Photo grid used on the photography page.
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
