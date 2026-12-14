@@ -289,8 +289,9 @@ sass:
 
 jekyll-minifier:
   exclude: ["robots.txt", "assets/js/search/*.js"]
-  uglifier_args:
-    harmony: true
+  # Re-minifying the (already compressed) main.css took ~100 s of a ~110 s build; JS minification saves only a few KB
+  compress_css: false
+  compress_javascript: false
 
 # -----------------------------------------------------------------------------
 # Jekyll Archives
