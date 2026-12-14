@@ -18,6 +18,16 @@ The theme code is not copied into this repo: it comes from versioned gems (`al_f
 | Site settings, features on/off | `_config.yml` |
 | Colors and custom styles | `_sass/_custom.scss` |
 
+## Pages that are offline
+
+These pages exist in the repo but are not published (`published: false` in their front matter). Set it to `true` (and add `nav: true` to show it in the menu) to put a page online:
+
+- `_pages/coursework.md`
+- `_pages/photography.md`
+- `_pages/projects.md` and `_projects/visually_grounded_text_embeddings.md`
+
+News items are only shown in the news lists, not as separate pages (`collections.news.output: false` in `_config.yml`).
+
 ## Changing the look
 
 - **Accent color and custom CSS:** edit `_sass/_custom.scss`. It is loaded after the theme, so anything there wins.
