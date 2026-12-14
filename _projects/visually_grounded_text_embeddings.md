@@ -1,4 +1,5 @@
 ---
+published: false # hidden: not linked anywhere on the site; set to true to put it online
 layout: page
 title: Visually Grounded Text Embeddings
 description: Short project on the effects of visual grounding on the semanticity of text embeddings.

@@ -189,7 +189,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false # news items only appear in the news lists, not as separate pages
   projects:
     output: true
   teachings:
@@ -215,26 +215,16 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - AGENTS.md
   - al-folio-upgrade-report.md
   - bin/
-  - CLAUDE.md
   - Dockerfile
   - docker-compose.yml
-  - docker-compose-slim.yml
-  - docs/
   - Gemfile
   - Gemfile.lock
   - LICENSE
-  - lighthouse_results/
-  - package.json
-  - package-lock.json
   - purgecss.config.js
   - README.md
-  - readme_preview/
   - test/
-  - gems/
-  - migrations/
   - vendor
 keep_files:
   - CNAME
@@ -250,7 +240,6 @@ plugins:
   - jekyll-cache-bust
   - jekyll-email-protect
   - jekyll-feed
-  - jekyll-get-json
   - jekyll-imagemagick
   - jekyll-jupyter-notebook
   - jekyll-link-attributes
@@ -680,10 +669,6 @@ third_party_libraries:
 # -----------------------------------------------------------------------------
 # Get external JSON data
 # -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
 
 jsonresume:
   - basics
