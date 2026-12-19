@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adrian Sauter, the hut</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; font-family: Georgia, "Times New Roman", serif; color: #2a241c;
+    background: linear-gradient(#9fb8cf 0%, #d9e2e6 45%, #7d9a5a 46%, #5f7d42 100%); }
+  form { width: min(360px, calc(100% - 40px)); background: #f7f3ea; border-radius: 4px; padding: 22px 24px 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 600; }
+  p { margin: 0 0 14px; font-size: 15px; line-height: 1.45; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; font: 15px ui-monospace, Menlo, monospace; padding: 8px 10px; border: 1px solid #b9ae98; border-radius: 3px; background: #fff; }
+  button { font: 600 14px ui-monospace, Menlo, monospace; padding: 8px 14px; border: 0; border-radius: 3px; background: #2a241c; color: #f7f3ea; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .msg { min-height: 1.3em; margin: 10px 0 0; font: 13px ui-monospace, Menlo, monospace; color: #6b5f4d; }
+  .msg.err { color: #a3322a; }
+  a { display: inline-block; margin-top: 8px; font: 13px ui-monospace, Menlo, monospace; color: #6b5f4d; }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="off">
+  <h1>The hut</h1>
+  <p>A 3D mountain hut with my papers, news and CV, plus a few games. Enter the password to go in.</p>
+  <div class="row"><input id="pw" type="password" aria-label="Password" placeholder="password" autofocus><button id="go">Open</button></div>
+  <div class="msg" id="msg"></div>
+  <a href="/">← back to the website</a>
+</form>
+<script>
+// The hut is published only encrypted (hut.bin, made by encrypt.py in the hut's own repository):
+// "HUT1" | salt 16 | iv 16 | HMAC-SHA256 32 | AES-256-CBC(gzip(page)). Keys: PBKDF2-SHA256, 600 000 rounds, 64 bytes.
+const ROUNDS = 600000, f = document.getElementById("f"), pw = document.getElementById("pw"), go = document.getElementById("go"), msg = document.getElementById("msg");
+const say = (t, err) => { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
+const file = fetch("hut.bin", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); // start loading at once
+file.catch(() => {});
+async function unlock(password) {
+  const buf = new Uint8Array(await file);
+  if (new TextDecoder().decode(buf.slice(0, 4)) !== "HUT1") throw new Error("bad file");
+  const salt = buf.slice(4, 20), iv = buf.slice(20, 36), mac = buf.slice(36, 68), ct = buf.slice(68);
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: ROUNDS }, base, 512));
+  const macKey = await crypto.subtle.importKey("raw", bits.slice(32), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const signed = new Uint8Array(iv.length + ct.length); signed.set(iv); signed.set(ct, iv.length);
+  if (!(await crypto.subtle.verify("HMAC", macKey, mac, signed))) return null; // wrong password
+  const aesKey = await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-CBC", false, ["decrypt"]);
+  const zipped = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, aesKey, ct);
+  return await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+async function open(password, remembered) {
+  go.disabled = true; say("Opening…");
+  try {
+    const html = await unlock(password);
+    if (html === null) { sessionStorage.removeItem("hut-pw"); go.disabled = false; say(remembered ? "" : "Wrong password.", !remembered); pw.select(); return; }
+    sessionStorage.setItem("hut-pw", password); // only for this tab, so a reload doesn't ask again
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    go.disabled = false; say("The hut couldn't be loaded. Please try again later.", true);
+  }
+}
+f.addEventListener("submit", e => { e.preventDefault(); if (pw.value) open(pw.value, false); });
+const saved = sessionStorage.getItem("hut-pw"); if (saved) open(saved, true);
+</script>
+</body>
+</html>
