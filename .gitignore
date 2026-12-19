@@ -11,3 +11,5 @@ assets/libs/
 node_modules/
 vendor
 .idea
+# the 3D hut's source lives in its own private repository (only assets/hut/hut.bin, encrypted, is published)
+/hut/
