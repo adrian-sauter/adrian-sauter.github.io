@@ -8,7 +8,7 @@ middle_name:
 last_name: Sauter
 contact_note:
 description: # a short description of the site, used in search engine results
-footer_text: # text shown in the footer (HTML allowed)
+footer_text: '<a href="/assets/hut/" aria-label="The hut" style="opacity: 0.3; margin-left: 0.4em; text-decoration: none; color: inherit;"><svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor" aria-hidden="true" style="vertical-align: -1px;"><path d="M0 11 5 3l2 3 2-2 5 7z"/></svg></a>' # text shown in the footer (HTML allowed); the faint mountain leads to the password-protected 3D hut
 keywords: # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🐙 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -226,6 +226,7 @@ exclude:
   - README.md
   - test/
   - vendor
+  - hut/ # local checkout of the 3D hut's private source repository; only the encrypted build in assets/hut is published
 keep_files:
   - CNAME
   - .nojekyll
