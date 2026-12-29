@@ -110,3 +110,27 @@ article {
   object-fit: cover;
   border-radius: 6px;
 }
+
+// The footer mountain: the way into the password-protected 3D hut (assets/hut/). Set in footer_text in _config.yml.
+footer .hut-egg {
+  display: inline-block;
+  margin-left: 0.5em;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    transform 0.2s ease-in-out;
+
+  svg {
+    vertical-align: -2px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--global-theme-color);
+    transform: translateY(-2px);
+  }
+}
