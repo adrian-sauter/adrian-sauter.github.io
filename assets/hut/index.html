@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Adrian Sauter, the hut</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
   html, body { height: 100%; margin: 0; }
   body { display: grid; place-items: center; font-family: Georgia, "Times New Roman", serif; color: #2a241c;
@@ -36,6 +39,16 @@ const ROUNDS = 600000, f = document.getElementById("f"), pw = document.getElemen
 const say = (t, err) => { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
 const file = fetch("hut.bin", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); // start loading at once
 file.catch(() => {});
+// While the password is typed, also fetch what the hut loads first (three.js and its web fonts), so they come from the
+// browser's cache once it opens. (Keep in step with the hut: build.sh's import map, 00-head.html's font link.)
+for (const m of ["build/three.module.js", "examples/jsm/utils/BufferGeometryUtils.js", "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/utils/SkeletonUtils.js"])
+  fetch("https://cdn.jsdelivr.net/npm/three@0.170.0/" + m, { mode: "cors", credentials: "omit" }).catch(() => {});
+{
+  const fonts = document.createElement("link"); fonts.rel = "stylesheet";
+  fonts.href = "https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap";
+  fonts.onload = () => ["700 70px 'Source Serif 4'", "500 30px 'IBM Plex Mono'", "400 30px 'Caveat'", "700 30px 'Caveat'"].forEach(f => document.fonts.load(f).catch(() => {}));
+  document.head.append(fonts);
+}
 async function unlock(password) {
   const buf = new Uint8Array(await file);
   if (new TextDecoder().decode(buf.slice(0, 4)) !== "HUT1") throw new Error("bad file");
